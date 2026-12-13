@@ -37,7 +37,7 @@ Strict `snake_case` in **French**:
 
 ### Automation IDs
 
-- New automations: use semantic IDs like `'auto_bureau_prise_agnes_off_when_unused'`
+- New automations: use semantic IDs like `'auto_bureau_prise_agnes_monitoring'`
 - Legacy: timestamps like `'1699817277063'` (acceptable but prefer semantic)
 
 ### Automation aliases
@@ -82,14 +82,15 @@ state: >
 ```yaml
 action:
   - variables:
-      current_power: >-
-        {% if power not in ['unknown', 'unavailable', None] %}
-          {{ power | float(999) }}
-        {% endif %}
-  - choose:
-      - conditions:
-          - condition: template
-            value_template: "{{ current_power > 180 }}"
+      action_yes: "{{ 'AGNES_CONFIRM_YES_' ~ context.id }}"
+      action_no: "{{ 'AGNES_CONFIRM_NO_' ~ context.id }}"
+  - service: notify.mobile_app_iphone_de_agnes
+    data:
+      actions:
+        - action: "{{ action_yes }}"
+          title: "Oui, éteindre"
+        - action: "{{ action_no }}"
+          title: "Non, garder allumée"
 ```
 
 ### Wait templates with timeout (from `automations/energy/tempo_rouge_power_on.yaml`)

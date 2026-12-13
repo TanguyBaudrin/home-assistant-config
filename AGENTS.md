@@ -15,7 +15,7 @@ See [docs/explanation/repository-overview.md](docs/explanation/repository-overvi
 ## 2. Must-Know Rules (Always)
 
 - **French naming** — entity IDs and user-facing text are in French. Entity IDs are strict `snake_case`; smart plugs are `prise_*_commutateur`, power sensors `sensor.prise_*_puissance`.
-- **Every automation has 5 fields** — `id`, `alias`, `description`, `trigger`, `condition` (empty `[]` if none), `action`, and ends with an explicit `mode:`.
+- **Every automation has 7 fields** — `id`, `alias`, `description`, `trigger`, `condition` (empty `[]` if none), `action`, and an explicit `mode:` at the end.
 - **Secrets policy** — never hardcode tokens, keys, URLs, or passwords. Always use `!secret` referencing `secrets.yaml`.
 - **Validate after every edit** — run `mise run validate && mise run ha-check`.
 - **Verify entities exist** — use `mise run ha-entity-exists -- <entity_id>` before referencing an entity.
@@ -40,7 +40,7 @@ See [docs/how-to/validate-and-test.md](docs/how-to/validate-and-test.md) for the
 
 | Topic | Rule |
 | ----- | ---- |
-| Automation IDs | Semantic like `'auto_bureau_prise_agnes_off_when_unused'` (legacy timestamps acceptable) |
+| Automation IDs | Semantic like `'auto_bureau_prise_agnes_monitoring'` (legacy timestamps acceptable) |
 | Automation aliases | `"[Category] - [Subcategory] - [Action/Description]"` in French |
 | Automation files | `snake_case.yaml` in `automations/<area>/` |
 | Blueprints | Use when a pattern appears 2+ times; store custom ones in `blueprints/automation/` (French `dash-case`) |
