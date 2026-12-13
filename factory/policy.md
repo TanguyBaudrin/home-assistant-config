@@ -12,12 +12,14 @@ justification. Une exception sans justification est un bug, pas une politique.
 
 | Fichier | Element | Justification |
 | --- | --- | --- |
-| `configuration.yaml` | `bravia_videourl` | URL de description du service web de la TV, non sensible. |
-| `configuration.yaml` | `bravia_psk` | Cle de pairing du service web de la TV, non sensitive en soi. |
+| `configuration.yaml` | `x-auth-psk: 'abcd'` dans `rest_command.sony_bravia_tv_set_audio_output` | Cle de pairing locale du service web de la TV, non sensitive en soi. |
 
-Ces deux valeurs restent donc **en dur** et le relecteur doit les ignorer.
+Cette valeur reste donc **en dur** et le relecteur doit l'ignorer. Les cles
+`bravia_psk` et `bravia_videourl`, exceptionnees auparavant, sont maintenant
+referencees via `!secret` dans `configuration.yaml` : l'exception ne s'applique
+plus.
 
-> L'exception porte sur ces deux cles, pas sur les secrets en general. Tout
+> L'exception porte sur cette cle, pas sur les secrets en general. Tout
 > autre secret en clair reste bloquant.
 
 ## Dette connue et deja classee
@@ -30,11 +32,10 @@ jour, pas etre eternalise.
 | --- | --- | --- |
 | `automations/grenier/vmc.yaml` | indentation de sequences melee | Sequences indentees dans la premiere automatisation, non indentees ensuite. A normaliser. |
 | `automations/global/heatwave.yaml` | indentation de sequences melee | Idem, deux styles dans le meme fichier. |
-| `automations/tech/alarm.yaml` | `description` sur une seule ligne > 160 caracteres | Le retour a la ligne ajouterait des sauts de ligne dans le texte affiche par Home Assistant. |
-| `automations/global/misc.yaml` | `description` > 160 caracteres | Idem. |
+| `automations/global/misc.yaml` | `description` > 160 caracteres | Le retour a la ligne ajouterait des sauts de ligne dans le texte affiche par Home Assistant. |
 | `automations/global/lights.yaml` | `description` > 160 caracteres | Idem. |
 
-Ces cinq ecarts sont neutralises par des directives `# yamllint disable` en tete
+Ces quatre ecarts sont neutralises par des directives `# yamllint disable` en tete
 de fichier, ce qui les rend invisibles a la CI. Une directive `# yamllint disable`
 est donc, dans ce depot, un marqueur de dette : elle doit disparaitre avec la
 normalisation qu'elle signale.

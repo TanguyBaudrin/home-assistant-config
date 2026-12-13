@@ -1,24 +1,26 @@
 # Tutorial: Add Your First Automation
 
-In this tutorial, we will add an automation that turns the kitchen light on when motion is detected, using the built-in `motion_light` blueprint. When you finish, you will have a working, validated automation and you will know the edit → validate → reload loop used for every change in this repository.
+In this tutorial, we will add an automation that turns the garage light on when motion is detected, using the built-in `motion_light` blueprint. When you finish, you will have a working, validated automation and you will know the edit → validate → reload loop used for every change in this repository.
 
 ## Before you begin
 
 - [ ] `mise` is installed and `mise install` has been run (see [Tooling reference](../reference/tooling.md)).
-- [ ] A motion sensor and a light exist in the kitchen area of your Home Assistant instance.
+- [ ] A motion sensor and a light exist in the garage area of your Home Assistant instance.
 
 ## Step 1: Understand the layout
 
-Automations live in `automations/`, split by room. The kitchen automations are in `automations/kitchen/lights.yaml`, which already uses the motion-light pattern.
+Automations live in `automations/`, split by room. The garage automations are in `automations/garage/lights.yaml`, whose first automation already uses the motion-light pattern.
 
-Open that file and notice how each automation has the same shape: `id`, `alias`, `description`, `trigger`, `action`, and `mode`.
+Open that file and notice how the raw automations have the same shape: `id`, `alias`, `description`, `trigger`, `condition`, `action`, and `mode`. The blueprint-based entry only carries `id`, `alias`, `description`, and `use_blueprint` — the blueprint supplies the rest.
 
 The output should look something like:
 
 ```yaml
-- id: '1699796906579'
-  alias: Cuisine - Lumières - Allumage automatique
-  description: Cette automatisation allume la lumière...
+- id: '1699802530095'
+  alias: Garage - Lumières - Allumage automatique sur détection de mouvement
+  description: >-
+    Cette automatisation allume automatiquement les lampes du garage dès qu’un
+    mouvement est détecté...
   use_blueprint:
     path: homeassistant/motion_light.yaml
     ...
@@ -30,16 +32,15 @@ Append a second automation to the same file, reusing the blueprint:
 
 ```yaml
 - id: 'motion_light_exemple'
-  alias: Cuisine - Lumières - Allumage sur mouvement (exemple)
-  description: Allume la lumière de la cuisine sur détection de mouvement.
+  alias: Garage - Lumières - Allumage sur mouvement (exemple)
+  description: Allume la lumière du garage sur détection de mouvement.
   use_blueprint:
     path: homeassistant/motion_light.yaml
     input:
-      motion_entity: binary_sensor.motion_sensor_motion_detection
+      motion_entity: binary_sensor.motion_sensor_motion_detection_2
       light_target:
-        area_id: cuisine
+        area_id: garage
       no_motion_wait: 900
-  mode: single
 ```
 
 Notice that the blueprint does most of the work — we only supply the sensor, the target, and how long to wait after motion stops.
@@ -62,7 +63,7 @@ Run the configuration check (this uses Docker, so it does not touch your running
 mise run ha-check
 ```
 
-In a non-interactive shell, drop the `-it` flag from the underlying Docker command. The check should end with `Successful config`.
+The underlying Docker command deliberately passes no `-it` flag so it works in CI as well as interactively. The check should end with `Successful config`.
 
 ## Step 5: Reload and watch the logs
 

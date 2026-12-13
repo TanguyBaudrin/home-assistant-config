@@ -11,9 +11,8 @@ Examples of values referenced via `!secret` (from [`configuration.yaml`](../../c
 | Secret | Used for |
 | ------ | -------- |
 | `bravia_psk` | Sony TV pre-shared key |
+| `bravia_videourl` | Sony TV web-service URL |
 | `recorder_db_url` | PostgreSQL connection string |
-| `hass_token` | Home Assistant API token (also in `mise.local.toml`) |
-| `ssh_command_asustor_shutdown` | SSH command with credentials |
 
 ## When onboarding a new integration or helper
 
