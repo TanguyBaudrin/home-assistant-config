@@ -4,7 +4,7 @@ This repository manages a Home Assistant installation entirely through YAML file
 
 ## What this repository is
 
-There is no custom component or package manager here, and no Python or Node.js code. The whole installation is expressed as:
+The Home Assistant installation itself has no custom components or package manager, and no Python or Node.js code: it is expressed entirely as YAML. (The repository additionally carries CI validation stubs in `.ci/custom_components/` and the agent-factory tooling under `.github/` and `factory/`, which are not part of the HA configuration.) The installation is expressed as:
 
 - `configuration.yaml` and its includes (`templates.yaml`, `input_numbers.yaml`, `input_booleans.yaml`, `input_datetime.yaml`, `utility_meters.yaml`, `scripts.yaml`, `scenes.yaml`)
 - `automations/` split by room or functional area (`bureau/`, `chambre_des_parents/`, `energy/`, `garage/`, `global/`, `grenier/`, `kitchen/`, `salon/`, `tech/`)

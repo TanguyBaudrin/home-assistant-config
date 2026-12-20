@@ -12,6 +12,7 @@ Tools managed by mise, pinned in `mise.toml`:
 
 - `yamllint` 1.38.0 — YAML linting
 - `homeassistant-cli` 1.0.0 (via pipx) — HA instance control
+- `gitleaks` 8.30.1 — secret leak scanning (see `mise run secrets` and `.gitleaks.toml`)
 - `pre-commit` — Git hooks
 - `uv` 0.12.10 — the backend that installs the Python tools above
 
@@ -69,10 +70,15 @@ requests and **never merges anything**: a human merges, always.
 | `factory-review.yml` | `pull_request` | self-hosted | Read-only review, posts a verdict |
 | `factory-fix.yml` | label `factory/needs-fix`, or a human review | self-hosted | Applies the blocking fixes, pushes to the PR branch |
 | `factory-build.yml` | label `to-implement` on an issue | self-hosted | Turns a validated plan into a pull request |
-| `factory-migrate.yml` | nightly 03:17 UTC | self-hosted | Migrates one legacy automation per night |
+| `factory-migrate.yml` | `schedule` every 2 h, at :17 UTC (cron `17 */2 * * *`) | self-hosted | Migrates one queue entry per run; an entry with an open pull request is never selected again |
 | `factory-docs.yml` | weekly, Sunday 04:23 UTC | self-hosted | Documentation refresh, only if config changed |
 | `factory-cockpit.yml` | schedule, push, issues, PRs, workflow_run | ubuntu-latest | Collects factory state and publishes it on GitHub Pages |
 | `factory-labels.yml` | push on main | ubuntu-latest | Creates factory labels idempotently so agents never hit 422 |
+
+Note: the `factory-migrate.yml` header comment says `03:17 UTC`, but the
+effective cron expression (`17 */2 * * *`) runs every 2 hours; one queue entry
+is claimed per run. The comment/cron discrepancy is not yet settled (either
+the comment or the cron is stale).
 
 Agents are defined in `.opencode/agents/`, prompts in `.github/prompts/`, and
 the accepted-deviation policy in `factory/policy.md`.
