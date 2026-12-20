@@ -10,10 +10,14 @@ Examples of values referenced via `!secret` (from [`configuration.yaml`](../../c
 
 | Secret | Used for |
 | ------ | -------- |
+| `bravia_videourl` | URL de description du service web de la TV Sony |
 | `bravia_psk` | Sony TV pre-shared key |
-| `recorder_db_url` | PostgreSQL connection string |
-| `hass_token` | Home Assistant API token (also in `mise.local.toml`) |
-| `ssh_command_asustor_shutdown` | SSH command with credentials |
+| `recorder_db_url` | Recorder database connection string |
+
+Notes:
+
+- The Home Assistant API token is not a `!secret`: it is the `HASS_TOKEN` environment variable in `mise.local.toml` (see [`mise.local.toml.example`](../../mise.local.toml.example)).
+- Shell credentials live in secured paths such as `/config/.ssh/` (for instance `shell_command.asustor_shutdown`, whose private key is under `/config/.ssh/`).
 
 ## When onboarding a new integration or helper
 

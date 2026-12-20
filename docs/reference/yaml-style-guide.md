@@ -32,12 +32,12 @@ Strict `snake_case` in **French**:
 
 - Examples: `input_boolean.lumieres_automatiques`, `switch.prise_bureau_agnes_commutateur`
 - Smart plugs: `prise_*_commutateur`
-- Power sensors: `sensor.prise_*_puissance` or `sensor.prise_*_power`
+- Power sensors: `sensor.prise_*_puissance`
 - Input helpers: `tarif_edf_*`, `heure_de_*`
 
 ### Automation IDs
 
-- New automations: use semantic IDs like `'auto_bureau_prise_agnes_off_when_unused'`
+- New automations: use semantic IDs like `'auto_bureau_prise_agnes_monitoring'`
 - Legacy: timestamps like `'1699817277063'` (acceptable but prefer semantic)
 
 ### Automation aliases
@@ -50,8 +50,8 @@ Use the structured format in **French**:
 
 Examples:
 
-- `"Global - Lumières - Activation/désactivation centralisée"`
-- `"Bureau - Prise Agnès - Extinction automatique quand non utilisée"`
+- `"Global - Lumières - Activation/désactivation centralisée des automatismes d'éclairage"`
+- `"Bureau - Prise Agnès - Surveillance consommation"`
 - `"Energy - Tempo Rouge - Séquence d'allumage serveurs"`
 
 ### File naming
@@ -77,19 +77,19 @@ state: >
   {% endif %}
 ```
 
-### Variables in actions (from `automations/bureau/prise_agnes.yaml`)
+### Variables in actions (from `automations/grenier/vmc.yaml`)
 
 ```yaml
 action:
   - variables:
-      current_power: >-
-        {% if power not in ['unknown', 'unavailable', None] %}
-          {{ power | float(999) }}
-        {% endif %}
+      requested_speed: "{{ trigger.to_state.state }}"
+      power_threshold: 5
   - choose:
       - conditions:
           - condition: template
-            value_template: "{{ current_power > 180 }}"
+            value_template: "{{ states('sensor.module_vmc_puissance') | float(0) > power_threshold | float(0) }}"
+        sequence:
+          - stop: "VMC OK - consommation détectée"
 ```
 
 ### Wait templates with timeout (from `automations/energy/tempo_rouge_power_on.yaml`)

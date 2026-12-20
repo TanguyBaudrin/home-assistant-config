@@ -12,10 +12,12 @@ justification. Une exception sans justification est un bug, pas une politique.
 
 | Fichier | Element | Justification |
 | --- | --- | --- |
-| `configuration.yaml` | `bravia_videourl` | URL de description du service web de la TV, non sensible. |
-| `configuration.yaml` | `bravia_psk` | Cle de pairing du service web de la TV, non sensitive en soi. |
+| `.ci/secrets.yaml` | `bravia_videourl` | URL de description du service web de la TV, non sensible. Valeur factice du stub de validation. |
+| `.ci/secrets.yaml` | `bravia_psk` | Cle de pairing du service web de la TV, non sensitive en soi. Valeur factice du stub de validation. |
 
-Ces deux valeurs restent donc **en dur** et le relecteur doit les ignorer.
+Dans `configuration.yaml`, ces deux valeurs sont referencees via `!secret` ;
+les seules valeurs en dur sont celles du stub `.ci/secrets.yaml`, que le
+relecteur doit ignorer.
 
 > L'exception porte sur ces deux cles, pas sur les secrets en general. Tout
 > autre secret en clair reste bloquant.
