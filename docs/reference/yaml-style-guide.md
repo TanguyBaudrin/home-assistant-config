@@ -81,15 +81,17 @@ state: >
 
 ```yaml
 action:
-  - variables:
-      current_power: >-
-        {% if power not in ['unknown', 'unavailable', None] %}
-          {{ power | float(999) }}
-        {% endif %}
   - choose:
       - conditions:
-          - condition: template
-            value_template: "{{ current_power > 180 }}"
+          - condition: trigger
+            id: confirm_medium
+        sequence:
+          - variables:
+              action_yes: "{{ 'AGNES_CONFIRM_YES_' ~ context.id }}"
+              action_no: "{{ 'AGNES_CONFIRM_NO_' ~ context.id }}"
+          # ... notification with mobile actions, wait_for_trigger on
+          # mobile_app_notification_action, then a second choose on
+          # wait.trigger
 ```
 
 ### Wait templates with timeout (from `automations/energy/tempo_rouge_power_on.yaml`)

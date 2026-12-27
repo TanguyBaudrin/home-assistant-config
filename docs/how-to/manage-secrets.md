@@ -6,14 +6,17 @@ _Never_ hardcode tokens, keys, URLs, or passwords in YAML. Use `secrets.yaml` wi
 
 ## What goes in secrets
 
-Examples of values referenced via `!secret` (from [`configuration.yaml`](../../configuration.yaml)):
+Examples of values referenced via `!secret` in [`configuration.yaml`](../../configuration.yaml):
 
 | Secret | Used for |
 | ------ | -------- |
+| `bravia_videourl` | Sony Bravia web-service description URL |
 | `bravia_psk` | Sony TV pre-shared key |
 | `recorder_db_url` | PostgreSQL connection string |
-| `hass_token` | Home Assistant API token (also in `mise.local.toml`) |
-| `ssh_command_asustor_shutdown` | SSH command with credentials |
+
+The Home Assistant API token used by the `mise` tasks is not a `!secret`
+key: it lives in `mise.local.toml` (gitignored) as `HASS_TOKEN`, per
+[`mise.local.toml.example`](../../mise.local.toml.example).
 
 ## When onboarding a new integration or helper
 

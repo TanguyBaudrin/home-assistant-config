@@ -30,14 +30,15 @@ jour, pas etre eternalise.
 | --- | --- | --- |
 | `automations/grenier/vmc.yaml` | indentation de sequences melee | Sequences indentees dans la premiere automatisation, non indentees ensuite. A normaliser. |
 | `automations/global/heatwave.yaml` | indentation de sequences melee | Idem, deux styles dans le meme fichier. |
-| `automations/tech/alarm.yaml` | `description` sur une seule ligne > 160 caracteres | Le retour a la ligne ajouterait des sauts de ligne dans le texte affiche par Home Assistant. |
-| `automations/global/misc.yaml` | `description` > 160 caracteres | Idem. |
+| `automations/global/misc.yaml` | `description` > 160 caracteres | Le retour a la ligne ajouterait des sauts de ligne dans le texte affiche par Home Assistant. |
 | `automations/global/lights.yaml` | `description` > 160 caracteres | Idem. |
 
-Ces cinq ecarts sont neutralises par des directives `# yamllint disable` en tete
+Les ecarts ci-dessus sont neutralises par des directives `# yamllint disable` en tete
 de fichier, ce qui les rend invisibles a la CI. Une directive `# yamllint disable`
 est donc, dans ce depot, un marqueur de dette : elle doit disparaitre avec la
-normalisation qu'elle signale.
+normalisation qu'elle signale. (La ligne qui classait `automations/tech/alarm.yaml`
+a ete retiree : sa description a ete remise sur plusieurs lignes le 2026-09-30,
+sans directive residuelle.)
 
 ## Messages attendus de `check_config`
 
