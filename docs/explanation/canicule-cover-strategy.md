@@ -20,17 +20,19 @@ The day mode `binary_sensor.mode_jour` is ON between the house wake-up time and 
 
 Rather than a fixed clock schedule, the automations in [`automations/global/heatwave.yaml`](../../automations/global/heatwave.yaml) use the sun's **azimuth** (compass direction) and **elevation** to decide which cover to close. Each facade is protected only while the sun actually shines on it:
 
-| Facade | Azimuth window | Action |
-| ------ | -------------- | ------ |
-| East (volets + velux) | 60° – 190° | Close / set position 10% |
-| West (volets + velux) | 230° – 310° | Close / set position 10% |
-| South | 140° – 220°, elevation > 20° | Close fully |
+| Cover | Azimuth window | Action |
+| ----- | -------------- | ------ |
+| East shutters (`cover.cuisine`) | 60° – 190°, elevation > 10° | Close fully |
+| East velux (`cover.cover_est`) | 60° – 130°, elevation > 10° | Set position 10% |
+| West shutters (`cover.salle_a_manger_grand`) | 230° – 310°, elevation > 10° | Close fully |
+| West velux (`cover.cover_ouest`) | 160° – 310°, elevation > 10° | Set position 10% |
+| South shutters (`cover.salle_a_manger_petit`) | 140° – 220°, elevation > 20° | Close fully |
 
-The reuse logic reopens the covers once the sun has moved off the facade (azimuth beyond the window) **and** the outdoor temperature is below 34 °C, restoring them to ~60 % position for a little light without full exposure.
+The reuse logic reopens the covers once the sun has moved off the facade (azimuth beyond the window) **and** the outdoor temperature is below 34 °C: the shutters open fully, and the velux return to ~60 % position for a little light without full exposure.
 
 ## Design rationale
 
-- **Heat in, not light out** — the strategy trades light for cool. Covers drop to 10 % instead of fully closing to keep rooms usable.
+- **Heat in, not light out** — the strategy trades light for cool. Velux drop to 10 % instead of fully closing to keep rooms usable.
 - **No hardcoded clock** — sun angles adapt automatically to the season, unlike a fixed afternoon schedule.
 - **Safety margins** — elevation gates (e.g. elevation > 10) avoid closing covers at sunrise/sunset when the sun is weak.
 

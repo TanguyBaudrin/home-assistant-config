@@ -9,24 +9,34 @@ In this tutorial, we will add an automation that turns the kitchen light on when
 
 ## Step 1: Understand the layout
 
-Automations live in `automations/`, split by room. The kitchen automations are in `automations/kitchen/lights.yaml`, which already uses the motion-light pattern.
+Automations live in `automations/`, split by room. The kitchen light automations are in `automations/kitchen/lights.yaml`; they currently switch the kitchen wall switch on/off from a presence sensor, as a raw automation. The motion-light blueprint pattern itself is used in `automations/garage/lights.yaml` — that is the pattern we will add for the kitchen.
 
-Open that file and notice how each automation has the same shape: `id`, `alias`, `description`, `trigger`, `action`, and `mode`.
+Open `automations/kitchen/lights.yaml` and notice how each automation has the same shape: `id`, `alias`, `description`, `trigger`, `condition`, `action`, and `mode`.
 
-The output should look something like:
+The current kitchen automation looks like:
 
 ```yaml
 - id: '1699796906579'
-  alias: Cuisine - Lumières - Allumage automatique
-  description: Cette automatisation allume la lumière...
-  use_blueprint:
-    path: homeassistant/motion_light.yaml
-    ...
+  alias: Cuisine - Lumières - Allumage automatique en cas de mouvement
+  description: |
+    Cette automatisation allume l'interrupteur mural de la cuisine lors d'une détection
+    de mouvement et l'éteint automatiquement après 10 minutes d'inactivité...
+  trigger:
+    - platform: state
+      entity_id: binary_sensor.presence_sensor_fp2_d3fe_presence_dans_le_canape
+      to: 'occupied'
+  condition: []
+  action:
+    - service: switch.turn_on
+      target:
+        entity_id: switch.interupteur_mural_lumieres
+    # ...
+  mode: restart
 ```
 
 ## Step 2: Add a new automation
 
-Append a second automation to the same file, reusing the blueprint:
+Append a new automation to the same file, using the `motion_light` blueprint as in the garage example:
 
 ```yaml
 - id: 'motion_light_exemple'
@@ -62,7 +72,7 @@ Run the configuration check (this uses Docker, so it does not touch your running
 mise run ha-check
 ```
 
-In a non-interactive shell, drop the `-it` flag from the underlying Docker command. The check should end with `Successful config`.
+The check should end with `Successful config`. Note that the underlying Docker command deliberately omits `-it` so it also works in non-interactive environments (see [Validate, lint, and test](../how-to/validate-and-test.md)).
 
 ## Step 5: Reload and watch the logs
 

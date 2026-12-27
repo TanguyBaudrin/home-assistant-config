@@ -33,6 +33,12 @@ mise run ha-entity-exists -- sensor.prise_bureau_agnes_puissance
 
 # List all entities matching a pattern (usage: mise run ha-entity-list -- <pattern>)
 mise run ha-entity-list -- prise_bureau
+
+# Scan the repository for leaked secrets (gitleaks, working tree + history)
+mise run secrets
+
+# Run all CI checks (validate, factory-tests, secrets, ha-check)
+mise run ci
 ```
 
 **Environment setup:** copy [`mise.local.toml.example`](../../mise.local.toml.example) to `mise.local.toml` and add your `HASS_TOKEN`.
